@@ -48,7 +48,10 @@ export default defineConfig({
       name: 'webkit',
       use: { ...devices['Desktop Safari'] },
     },
-
+    {
+      name: 'api',
+      testDir: './tests/integration',
+    },
     /* Test against mobile viewports. */
     // {
     //   name: 'Mobile Chrome',
