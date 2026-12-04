@@ -1,7 +1,7 @@
 import {test as base, expect} from '@playwright/test';
-import {LoginPage} from '../page/login.page';
-import { TablePage } from '../page/table.page';
-import { HorizontalSliderPage } from '../page/horizontalSlider.page';
+import {LoginPage} from '../pages/login.page';
+import { TablePage } from '../pages/table.page';
+import { HorizontalSliderPage } from '../pages/horizontalSlider.page';
 
 type HerokuFixtures = {
     loginPage: LoginPage,
