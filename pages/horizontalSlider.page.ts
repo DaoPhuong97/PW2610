@@ -11,7 +11,7 @@ export class HorizontalSliderPage {
     async setSliderValue(range: number): Promise<void> {
         const slider = this.page.locator('.sliderContainer input');
 
-    var sliderValue = await this.getSliderValue();
+    let sliderValue = await this.getSliderValue();
     while (sliderValue < range) {
         await slider.press('ArrowRight');
         sliderValue = await this.getSliderValue();

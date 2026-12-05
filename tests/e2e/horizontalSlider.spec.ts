@@ -1,4 +1,4 @@
-import {test, expect} from '../fixtures/heroku.fixture';
+import {test, expect} from '../../fixtures/heroku.fixture';
 
 test('change range slider value', async ({ horizontalSliderPage }) => {
     // Go to the horizontal slider page
