@@ -1,4 +1,4 @@
-import { test, expect } from '../fixtures/heroku.fixture';
+import { test, expect } from '../../fixtures/heroku.fixture';
 
 // type Person = {
 //   fullName: string;

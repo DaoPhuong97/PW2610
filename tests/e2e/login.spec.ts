@@ -1,5 +1,5 @@
-import { test, expect } from "../fixtures/heroku.fixture";
-import { LoginPage } from "../pages/login.page";
+import { test, expect } from "../../fixtures/heroku.fixture";
+import { LoginPage } from "../../pages/login.page";
 
 
 test("login successfully with valid credentials", async ({ page }) => {
