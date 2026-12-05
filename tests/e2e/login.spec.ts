@@ -2,16 +2,26 @@ import { test, expect } from "../../fixtures/heroku.fixture";
 import { LoginPage } from "../../pages/login.page";
 
 
-test("login successfully with valid credentials", async ({ page }) => {
-  const loginPage = new LoginPage(page);
+test("login successfully with valid credentials", async ({ loginPage }) => {
   await loginPage.open();
   await loginPage.login("tomsmith", "SuperSecretPassword!");
 
-  await expect(loginPage.isLoginSuccessful()).resolves.toBe(true);
+  await expect(loginPage.successHeading).toBeVisible();
+});
+
+test("waits for the success heading to become visible", async ({ page, loginPage }) => {
+  await page.setContent('<h4 hidden>Welcome to the Secure Area. When you are done click logout below.</h4>');
+  await expect(loginPage.successHeading).toBeHidden();
+  await page.evaluate(() => {
+    window.setTimeout(() => {
+      document.querySelector('h4')!.hidden = false;
+    }, 250);
+  });
+
+  await expect(loginPage.successHeading).toBeVisible();
 });
 
 
-//data driven test for login failure with invalid credentials
 [
     { username: 'tomsmit', password: 'SuperSecretPassword!', expectedErrorMessage: 'Your username is invalid!\n×' },
     { username: '', password: 'SuperSecretPassword!', expectedErrorMessage: 'Your username is invalid!\n×' },

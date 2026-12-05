@@ -2,10 +2,12 @@ import {Page, Locator} from '@playwright/test';
 
 export class LoginPage {
     readonly errorMessage : Locator;
+    readonly successHeading: Locator;
 
     constructor(private page: Page) {
         this.page = page;
         this.errorMessage = page.locator('.error');
+        this.successHeading = page.getByRole('heading', { name: 'Welcome to the Secure Area.' });
     }
 
     async open(): Promise<void> {
@@ -20,10 +22,6 @@ export class LoginPage {
 
     async getErrorMessage(): Promise<string> {
         return await this.page.locator('.error').textContent() || '';
-    }
-
-    async isLoginSuccessful(): Promise<boolean> {
-        return await this.page.getByRole('heading', { name: 'Welcome to the Secure Area.' }).isVisible();
     }
 
 }
