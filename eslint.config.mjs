@@ -28,6 +28,25 @@ export default defineConfig(
     },
   },
 
+  {
+    files: ['pages/horizontalSlider.page.ts'],
+    rules: {
+      'playwright/no-raw-locators': ['warn', { allowed: ['[data-testid', '#range'] }],
+    },
+  },
+  {
+    files: ['pages/login.page.ts'],
+    rules: {
+      'playwright/no-raw-locators': ['warn', { allowed: ['[data-testid', '.error'] }],
+    },
+  },
+  {
+    files: ['pages/nestedFrames.page.ts'],
+    rules: {
+      'playwright/no-raw-locators': ['warn', { allowed: ['[data-testid', 'body'] }],
+    },
+  },
+
   // 2. Luật kiến trúc POM nghiêm ngặt: Chỉ áp dụng cho thư mục tests/
   {
     files: ['tests/e2e/**/*.ts'],

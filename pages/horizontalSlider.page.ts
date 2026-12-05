@@ -9,7 +9,7 @@ export class HorizontalSliderPage {
     }
 
     async setSliderValue(range: number): Promise<void> {
-        const slider = this.page.locator('.sliderContainer input');
+        const slider = this.page.getByRole('slider');
 
     let sliderValue = await this.getSliderValue();
     while (sliderValue < range) {
