@@ -19,7 +19,7 @@ export class LoginPage {
     }
 
     async getErrorMessage(): Promise<string> {
-        return await this.page.locator('.error').textContent() || '';
+        return await this.errorMessage.textContent() || '';
     }
 
     async isLoginSuccessful(): Promise<boolean> {

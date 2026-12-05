@@ -17,13 +17,13 @@ export class TablePage {
 
     async getTableData(tableId: string): Promise<RowData[]> {
         const table = this.page.locator(`#${tableId}`);
-        const rows = table.locator('tbody tr');
+        const rows = table.getByRole('rowgroup').nth(1).getByRole('row');
         const rowCount = await rows.count();
         const data: RowData[] = [];
 
         for (let i = 0; i < rowCount; i++) {
             const row = rows.nth(i);
-            const cells = row.locator('td');
+            const cells = row.getByRole('cell');
             const cellCount = await cells.count();
             const rowData: RowData = {
                 firstname: '',
