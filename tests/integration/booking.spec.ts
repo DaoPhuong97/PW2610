@@ -1,5 +1,6 @@
 import { test, expect } from '../../fixtures/intergration/booking.fixture';
 import { z } from 'zod';
+
 test('verify get all bookings', async ({ request }) => {
 
     const schema = z.array(z.object({
