@@ -19,4 +19,8 @@ export class TodoMvcPage {
             await this.newTodoInput.press('Enter');
         }
     }
+
+    async markTodoDone(todo: string): Promise<void> {
+        await this.todos.filter({ hasText: todo }).getByRole('checkbox').check();
+    }
 }
